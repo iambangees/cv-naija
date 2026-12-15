@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV Naija — free CV builder for Nigerian job seekers</title>
 <meta name="description" content="Build a clean, professional CV free — 4 templates, ATS-safe option, NYSC field, PDF export. Your data stays on your device.">
-<meta name="theme-color" content="#0b3d2c">
+<meta name="theme-color" content="#160b3d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,16 +41,34 @@
   <div class="tb-field grow">
     <span>Template</span>
     <div class="template-picker" id="templatePicker" role="radiogroup" aria-label="Template">
-      <button type="button" data-template="modern" role="radio">Modern</button>
-      <button type="button" data-template="classic" role="radio">Classic <em>ATS-safe</em></button>
-      <button type="button" data-template="minimal" role="radio">Minimal</button>
-      <button type="button" data-template="bold" role="radio">Bold</button>
+      <button type="button" data-template="modern" role="radio" aria-checked="true">
+        <span class="tpl-mini mini-modern" aria-hidden="true"><i class="m-side"></i><i class="m-name"></i><i class="m-line m-accent" style="top:17px"></i><i class="m-line" style="top:26px"></i><i class="m-line" style="top:33px"></i><i class="m-line" style="top:44px"></i><i class="m-line" style="top:51px"></i></span>
+        Modern</button>
+      <button type="button" data-template="classic" role="radio" aria-checked="false">
+        <span class="tpl-mini mini-classic" aria-hidden="true"><i class="m-name"></i><i class="m-rule" style="top:16px"></i><i class="m-line" style="top:24px"></i><i class="m-line" style="top:31px"></i><i class="m-line" style="top:42px"></i><i class="m-line" style="top:49px"></i><i class="m-line" style="top:56px"></i></span>
+        <span>Classic <em>ATS-safe</em></span></button>
+      <button type="button" data-template="minimal" role="radio" aria-checked="false">
+        <span class="tpl-mini mini-minimal" aria-hidden="true"><i class="m-name"></i><i class="m-line m-accent" style="top:15px;right:26px"></i><i class="m-line" style="top:28px"></i><i class="m-line" style="top:35px"></i><i class="m-line" style="top:48px"></i></span>
+        Minimal</button>
+      <button type="button" data-template="bold" role="radio" aria-checked="false">
+        <span class="tpl-mini mini-bold" aria-hidden="true"><i class="m-band"></i><i class="m-name"></i><i class="m-line" style="top:27px"></i><i class="m-line" style="top:34px"></i><i class="m-line m-accent" style="top:45px;right:22px"></i><i class="m-line" style="top:54px"></i></span>
+        Bold</button>
     </div>
   </div>
-  <label class="tb-field">
+  <div class="tb-field">
     <span>Accent colour</span>
-    <input id="accentPicker" type="color" value="#0b6e4f" aria-label="Accent colour">
-  </label>
+    <div class="accent-row">
+      <div class="swatches" role="group" aria-label="Accent colour presets">
+        <button type="button" class="swatch sw-violet" data-accent="#7c3aed" aria-label="Violet accent" aria-pressed="true"></button>
+        <button type="button" class="swatch sw-coral" data-accent="#e11d48" aria-label="Coral accent" aria-pressed="false"></button>
+        <button type="button" class="swatch sw-teal" data-accent="#0f766e" aria-label="Teal accent" aria-pressed="false"></button>
+        <button type="button" class="swatch sw-navy" data-accent="#1d4ed8" aria-label="Navy accent" aria-pressed="false"></button>
+        <button type="button" class="swatch sw-amber" data-accent="#b45309" aria-label="Amber accent" aria-pressed="false"></button>
+        <button type="button" class="swatch sw-green" data-accent="#047857" aria-label="Green accent" aria-pressed="false"></button>
+      </div>
+      <input id="accentPicker" type="color" value="#7c3aed" aria-label="Custom accent colour">
+    </div>
+  </div>
   <button id="btnPrint" type="button" class="btn btn-primary">⬇ Print / PDF</button>
   <button id="btnExport" type="button" class="btn">Export JSON</button>
   <label class="btn file-btn">Import JSON
@@ -186,6 +204,10 @@
   </section>
 
   <section class="preview-pane" id="previewPane" aria-label="CV preview">
+    <div class="preview-head" aria-hidden="true">
+      <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+      <span>A4 preview — exactly what prints</span>
+    </div>
     <div class="preview-scroll">
       <div id="sampleTag" class="sample-tag" hidden>SAMPLE</div>
       <div id="cvDoc"></div>

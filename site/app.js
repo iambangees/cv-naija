@@ -9,7 +9,7 @@
   function sampleCV() {
     return {
       id: H.uid(), label: "SAMPLE — Adaeze Okafor (edit me)",
-      template: "modern", accent: "#0b6e4f", sample: true,
+      template: "modern", accent: "#7c3aed", sample: true,
       personal: {
         fullName: "Adaeze Okafor", title: "Customer Support Specialist",
         phone: "0803 555 0142", email: "adaeze.okafor@example.com",
@@ -54,7 +54,7 @@
 
   function blankCV() {
     return {
-      id: H.uid(), label: "My CV", template: "modern", accent: "#0b6e4f", sample: false,
+      id: H.uid(), label: "My CV", template: "modern", accent: "#7c3aed", sample: false,
       personal: { fullName: "", title: "", phone: "", email: "", location: "",
         linkedin: "", portfolio: "", photo: "" },
       summary: "", experience: [], education: [], skills: [], languages: [],
@@ -225,7 +225,11 @@
         H.esc(x.label || "Untitled CV") + "</option>";
     }).join("");
     $("cvLabel").value = c.label || "";
-    $("accentPicker").value = c.accent || "#0b6e4f";
+    $("accentPicker").value = c.accent || "#7c3aed";
+    document.querySelectorAll(".swatch").forEach(function (s) {
+      s.setAttribute("aria-pressed",
+        s.dataset.accent.toLowerCase() === (c.accent || "").toLowerCase() ? "true" : "false");
+    });
     document.querySelectorAll("#templatePicker button").forEach(function (b) {
       b.setAttribute("aria-checked", b.dataset.template === c.template ? "true" : "false");
     });
@@ -248,8 +252,10 @@
 
   function renderMeter() {
     var m = H.completeness(cv());
-    $("meterText").textContent = "CV completeness: " + m.percent + "%";
+    $("meterText").textContent = "CV completeness: " + m.percent + "%" +
+      (m.percent >= 100 ? " — ready to send! 🎉" : "");
     $("meterBar").style.width = m.percent + "%";
+    document.querySelector(".meter-wrap").classList.toggle("complete", m.percent >= 100);
     $("meterTips").innerHTML = m.tips.slice(0, 3).map(function (t) {
       return "<li>" + H.esc(t) + "</li>";
     }).join("");
@@ -405,7 +411,7 @@
         extraSections + "</div>";
     }
     var doc = $("cvDoc");
-    doc.style.setProperty("--accent", c.accent || "#0b6e4f");
+    doc.style.setProperty("--accent", c.accent || "#7c3aed");
     doc.innerHTML = html;
     fitPreview();
   }
@@ -593,7 +599,22 @@
     touch();
   });
   $("accentPicker").addEventListener("input", function (e) {
-    cv().accent = e.target.value; touch();
+    cv().accent = e.target.value;
+    document.querySelectorAll(".swatch").forEach(function (s) {
+      s.setAttribute("aria-pressed",
+        s.dataset.accent.toLowerCase() === e.target.value.toLowerCase() ? "true" : "false");
+    });
+    touch();
+  });
+  document.querySelectorAll(".swatch").forEach(function (s) {
+    s.addEventListener("click", function () {
+      cv().accent = s.dataset.accent;
+      $("accentPicker").value = s.dataset.accent;
+      document.querySelectorAll(".swatch").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === s ? "true" : "false");
+      });
+      touch();
+    });
   });
 
   /* Print / PDF — title becomes the suggested PDF filename */
