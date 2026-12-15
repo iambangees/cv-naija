@@ -1,5 +1,7 @@
 /* CV Naija — unit tests for helpers.js */
 const H = require("./site/helpers.js");
+const IC = require("./site/icons.js");
+const fs = require("fs");
 let pass = 0, fail = 0;
 function ok(name, cond) {
   if (cond) { pass++; console.log("PASS —", name); }
@@ -123,6 +125,43 @@ const imp2 = H.validateImport({ personal: { fullName: "X" }, template: "nope", a
 eq("import bad template defaults", imp2.template, "modern");
 eq("import bad accent defaults", imp2.accent, "#0b6e4f");
 eq("import label defaults", imp2.label, "X CV");
+
+/* Templates + fonts */
+eq("six templates", H.TEMPLATES.length, 6);
+ok("duo + creative present", H.TEMPLATES.includes("duo") && H.TEMPLATES.includes("creative"));
+eq("font stacks", H.FONT_NAMES.length, 5);
+ok("sans stack", /Segoe UI/.test(H.fontStack("sans")));
+ok("serif stack", /Georgia/.test(H.fontStack("serif")));
+ok("humanist stack", /Trebuchet/.test(H.fontStack("humanist")));
+ok("elegant stack", /Palatino/.test(H.fontStack("elegant")));
+eq("auto font is null", H.fontStack("auto"), null);
+eq("bogus font is null", H.fontStack("comic"), null);
+const impFont = H.validateImport({ personal: { fullName: "F" }, template: "creative", font: "elegant" });
+eq("import creative kept", impFont.template, "creative");
+eq("import font kept", impFont.font, "elegant");
+eq("import duo kept", H.validateImport({ personal: { fullName: "F" }, template: "duo" }).template, "duo");
+eq("import bad font defaults auto",
+  H.validateImport({ personal: { fullName: "F" }, font: "wingdings" }).font, "auto");
+
+/* Icon registry: coverage + zero emoji */
+const iconNames = Object.keys(IC.ICONS);
+ok("icon registry size >= 30 (" + iconNames.length + ")", iconNames.length >= 30);
+const emojiRe = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]/u;
+ok("no emoji in icon markup", iconNames.every(n => !emojiRe.test(IC.ICONS[n])));
+ok("icon() renders svg", IC.icon("trash", 18).startsWith('<svg class="ic"'));
+ok("icon() currentColor stroke", IC.icon("user").includes('stroke="currentColor"'));
+ok("icon() fallback", IC.icon("nope").includes(IC.ICONS.info));
+/* every data-icon used in index.html + icon() call in app.js exists */
+const html = fs.readFileSync("./site/index.html", "utf8");
+const appJs = fs.readFileSync("./site/app.js", "utf8");
+const used = new Set([...html.matchAll(/data-icon="([A-Za-z]+)"/g)].map(m => m[1]));
+[...appJs.matchAll(/icon\("([A-Za-z]+)"/g)].forEach(m => used.add(m[1]));
+const missing = [...used].filter(n => !IC.ICONS[n]);
+ok("all used icons registered" + (missing.length ? " (missing: " + missing.join(",") + ")" : ""),
+  missing.length === 0);
+ok("no emoji in index.html", !emojiRe.test(html));
+ok("no emoji in app.js", !emojiRe.test(appJs));
+ok("no emoji in style.css", !emojiRe.test(fs.readFileSync("./site/style.css", "utf8")));
 
 console.log("\n" + pass + "/" + (pass + fail) + " unit tests passed");
 process.exit(fail ? 1 : 0);

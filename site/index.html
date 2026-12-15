@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV Naija — free CV builder for Nigerian job seekers</title>
-<meta name="description" content="Build a clean, professional CV free — 4 templates, ATS-safe option, NYSC field, PDF export. Your data stays on your device.">
+<meta name="description" content="Build a clean, professional CV free — 6 templates, ATS-safe option, NYSC field, font choices, PDF export. Your data stays on your device.">
 <meta name="theme-color" content="#160b3d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -14,13 +14,13 @@
 <body>
 <header class="app-header">
   <div class="brand">
-    <span class="brand-mark" aria-hidden="true">📄</span>
+    <span class="brand-mark" data-icon="cvDoc" data-icon-size="30" aria-hidden="true"></span>
     <div>
       <h1>CV Naija</h1>
       <p>Free CV builder for Nigerian job seekers</p>
     </div>
   </div>
-  <span class="privacy-pill">🔒 Data stays on your device</span>
+  <span class="privacy-pill"><span data-icon="lock" data-icon-size="16" aria-hidden="true"></span>Data stays on your device</span>
 </header>
 
 <div class="toolbar" role="region" aria-label="CV actions">
@@ -28,9 +28,9 @@
     <span>My CVs</span>
     <select id="cvSelect" aria-label="Choose CV"></select>
   </label>
-  <button id="btnNew" type="button" class="btn">＋ New</button>
-  <button id="btnDuplicate" type="button" class="btn">⧉ Duplicate</button>
-  <button id="btnDelete" type="button" class="btn btn-danger">🗑 Delete</button>
+  <button id="btnNew" type="button" class="btn"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>New</button>
+  <button id="btnDuplicate" type="button" class="btn"><span data-icon="copy" data-icon-size="18" aria-hidden="true"></span>Duplicate</button>
+  <button id="btnDelete" type="button" class="btn btn-danger"><span data-icon="trash" data-icon-size="18" aria-hidden="true"></span>Delete</button>
   <label class="tb-field grow">
     <span>CV name</span>
     <input id="cvLabel" type="text" placeholder="e.g. Bank application">
@@ -38,7 +38,7 @@
 </div>
 
 <div class="toolbar" role="region" aria-label="Design and export">
-  <div class="tb-field grow">
+  <div class="tb-field grow tpl-field">
     <span>Template</span>
     <div class="template-picker" id="templatePicker" role="radiogroup" aria-label="Template">
       <button type="button" data-template="modern" role="radio" aria-checked="true">
@@ -53,6 +53,12 @@
       <button type="button" data-template="bold" role="radio" aria-checked="false">
         <span class="tpl-mini mini-bold" aria-hidden="true"><i class="m-band"></i><i class="m-name"></i><i class="m-line" style="top:27px"></i><i class="m-line" style="top:34px"></i><i class="m-line m-accent" style="top:45px;right:22px"></i><i class="m-line" style="top:54px"></i></span>
         Bold</button>
+      <button type="button" data-template="duo" role="radio" aria-checked="false">
+        <span class="tpl-mini mini-duo" aria-hidden="true"><i class="m-rail"></i><i class="m-name"></i><i class="m-line m-accent" style="top:17px"></i><i class="m-line" style="top:26px"></i><i class="m-line" style="top:36px"></i><i class="m-line" style="top:47px"></i></span>
+        Duo</button>
+      <button type="button" data-template="creative" role="radio" aria-checked="false">
+        <span class="tpl-mini mini-creative" aria-hidden="true"><i class="m-side"></i><i class="m-photo"></i><i class="m-name"></i><i class="m-line" style="top:27px"></i><i class="m-line m-accent" style="top:37px"></i><i class="m-line" style="top:48px"></i></span>
+        Creative</button>
     </div>
   </div>
   <div class="tb-field">
@@ -69,18 +75,29 @@
       <input id="accentPicker" type="color" value="#7c3aed" aria-label="Custom accent colour">
     </div>
   </div>
-  <button id="btnPrint" type="button" class="btn btn-primary">⬇ Print / PDF</button>
-  <button id="btnExport" type="button" class="btn">Export JSON</button>
-  <label class="btn file-btn">Import JSON
+  <div class="tb-field">
+    <span>Document font</span>
+    <div class="font-picker" id="fontPicker" role="radiogroup" aria-label="Document font">
+      <button type="button" data-font="auto" role="radio" aria-checked="true"><span class="font-ag font-auto">Ag</span>Auto</button>
+      <button type="button" data-font="sans" role="radio" aria-checked="false"><span class="font-ag font-sans">Ag</span>Clean Sans</button>
+      <button type="button" data-font="serif" role="radio" aria-checked="false"><span class="font-ag font-serif">Ag</span>Classic Serif</button>
+      <button type="button" data-font="humanist" role="radio" aria-checked="false"><span class="font-ag font-humanist">Ag</span>Humanist</button>
+      <button type="button" data-font="elegant" role="radio" aria-checked="false"><span class="font-ag font-elegant">Ag</span>Elegant</button>
+    </div>
+  </div>
+  <button id="btnPrint" type="button" class="btn btn-primary"><span data-icon="download" data-icon-size="19" aria-hidden="true"></span>Print / PDF</button>
+  <button id="btnExport" type="button" class="btn"><span data-icon="fileDown" data-icon-size="18" aria-hidden="true"></span>Export JSON</button>
+  <label class="btn file-btn"><span data-icon="fileUp" data-icon-size="18" aria-hidden="true"></span>Import JSON
     <input id="importFile" type="file" accept="application/json,.json" hidden>
   </label>
 </div>
 
-<p class="ats-note">💡 Applying through a company portal? Use <strong>Classic (ATS-safe)</strong> — single column, no sidebar or photo, so applicant-tracking software reads it cleanly.</p>
+<p class="ats-note"><span data-icon="bulb" data-icon-size="18" aria-hidden="true"></span><span>Applying through a company portal? Use <strong>Classic (ATS-safe)</strong> — single column, no sidebar or photo, so applicant-tracking software reads it cleanly.</span></p>
 
 <div class="meter-wrap" role="region" aria-label="CV completeness">
   <div class="meter-head">
-    <strong id="meterText">CV completeness: 0%</strong>
+    <strong class="meter-title"><span data-icon="gauge" data-icon-size="20" aria-hidden="true"></span><span id="meterText">CV completeness: 0%</span></strong>
+    <span id="meterSparkles" class="meter-sparkles" aria-hidden="true" hidden></span>
     <span id="savedNote" class="saved-note" aria-live="polite"></span>
   </div>
   <div class="meter" aria-hidden="true"><div id="meterBar"></div></div>
@@ -88,19 +105,19 @@
 </div>
 
 <div id="sampleBanner" class="sample-banner" hidden>
-  ⭐ This is a <strong>sample CV</strong> (fictional person) so you can see how it works.
-  Edit every field with your own details, or tap <strong>＋ New</strong> for a blank CV.
+  <span data-icon="star" data-icon-size="20" aria-hidden="true"></span><span>This is a <strong>sample CV</strong> (fictional person) so you can see how it works.
+  Edit every field with your own details, or tap <strong>New</strong> for a blank CV.</span>
 </div>
 
 <nav class="mobile-tabs" aria-label="Editor or preview">
-  <button type="button" id="tabEdit" class="active">✏️ Edit</button>
-  <button type="button" id="tabPreview">👁 Preview</button>
+  <button type="button" id="tabEdit" class="active"><span data-icon="pencil" data-icon-size="18" aria-hidden="true"></span>Edit</button>
+  <button type="button" id="tabPreview"><span data-icon="eye" data-icon-size="18" aria-hidden="true"></span>Preview</button>
 </nav>
 
 <main class="layout">
   <section class="editor" id="editorPane" aria-label="CV editor">
     <details open class="card">
-      <summary>👤 Personal details</summary>
+      <summary><span class="sec-ic" data-icon="user" data-icon-size="19" aria-hidden="true"></span><span>Personal details</span></summary>
       <div class="grid2">
         <label class="field span2"><span>Full name *</span>
           <input id="f_fullName" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor"></label>
@@ -120,58 +137,58 @@
           <span>Photo (optional — skip it for ATS portals)</span>
           <div class="photo-row">
             <img id="photoPreview" alt="" hidden>
-            <label class="btn file-btn">Upload photo
+            <label class="btn file-btn"><span data-icon="image" data-icon-size="18" aria-hidden="true"></span>Upload photo
               <input id="photoFile" type="file" accept="image/*" hidden>
             </label>
-            <button id="btnRemovePhoto" type="button" class="btn" hidden>Remove</button>
+            <button id="btnRemovePhoto" type="button" class="btn" hidden><span data-icon="x" data-icon-size="17" aria-hidden="true"></span>Remove</button>
           </div>
         </div>
       </div>
     </details>
 
     <details open class="card">
-      <summary>📝 Professional summary</summary>
+      <summary><span class="sec-ic" data-icon="penLine" data-icon-size="19" aria-hidden="true"></span><span>Professional summary</span></summary>
       <label class="field"><span>2–3 sentences: role, experience, strongest result</span>
         <textarea id="f_summary" rows="4" placeholder="Customer support specialist with 4 years…"></textarea></label>
       <p id="summaryHint" class="hint" aria-live="polite"></p>
     </details>
 
     <details open class="card">
-      <summary>💼 Work experience</summary>
+      <summary><span class="sec-ic" data-icon="briefcase" data-icon-size="19" aria-hidden="true"></span><span>Work experience</span></summary>
       <div id="experienceList"></div>
-      <button type="button" class="btn btn-add" data-add="experience">＋ Add job</button>
+      <button type="button" class="btn btn-add" data-add="experience"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>Add job</button>
     </details>
 
     <details open class="card">
-      <summary>🎓 Education</summary>
+      <summary><span class="sec-ic" data-icon="gradCap" data-icon-size="19" aria-hidden="true"></span><span>Education</span></summary>
       <div id="educationList"></div>
-      <button type="button" class="btn btn-add" data-add="education">＋ Add education</button>
+      <button type="button" class="btn btn-add" data-add="education"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>Add education</button>
     </details>
 
     <details open class="card">
-      <summary>🛠 Skills</summary>
+      <summary><span class="sec-ic" data-icon="sliders" data-icon-size="19" aria-hidden="true"></span><span>Skills</span></summary>
       <div class="skill-row">
         <input id="skillInput" type="text" placeholder="Type a skill, press Enter" aria-label="Add a skill">
-        <button type="button" id="btnAddSkill" class="btn">Add</button>
+        <button type="button" id="btnAddSkill" class="btn"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>Add</button>
       </div>
       <div id="skillChips" class="chips"></div>
       <p class="hint">Match skills to the job advert's wording — that's what ATS software scans for.</p>
     </details>
 
     <details class="card">
-      <summary>🌍 Languages</summary>
+      <summary><span class="sec-ic" data-icon="globe" data-icon-size="19" aria-hidden="true"></span><span>Languages</span></summary>
       <div id="languageList"></div>
-      <button type="button" class="btn btn-add" data-add="languages">＋ Add language</button>
+      <button type="button" class="btn btn-add" data-add="languages"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>Add language</button>
     </details>
 
     <details class="card">
-      <summary>🏅 Certifications</summary>
+      <summary><span class="sec-ic" data-icon="medal" data-icon-size="19" aria-hidden="true"></span><span>Certifications</span></summary>
       <div id="certificationList"></div>
-      <button type="button" class="btn btn-add" data-add="certifications">＋ Add certification</button>
+      <button type="button" class="btn btn-add" data-add="certifications"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>Add certification</button>
     </details>
 
     <details class="card">
-      <summary>🇳🇬 NYSC status <span class="opt">(optional)</span></summary>
+      <summary><span class="sec-ic" data-icon="flag" data-icon-size="19" aria-hidden="true"></span><span>NYSC status <span class="opt">(optional)</span></span></summary>
       <div class="grid2">
         <label class="field"><span>Status</span>
           <select id="f_nyscStatus">
@@ -187,17 +204,17 @@
     </details>
 
     <details class="card">
-      <summary>👥 References</summary>
+      <summary><span class="sec-ic" data-icon="users" data-icon-size="19" aria-hidden="true"></span><span>References</span></summary>
       <label class="radio-row"><input type="radio" name="refMode" value="on-request" checked>
         “References available on request”</label>
       <label class="radio-row"><input type="radio" name="refMode" value="list">
         List references</label>
       <div id="referenceList"></div>
-      <button type="button" class="btn btn-add" data-add="references">＋ Add reference</button>
+      <button type="button" class="btn btn-add" data-add="references"><span data-icon="plus" data-icon-size="18" aria-hidden="true"></span>Add reference</button>
     </details>
 
     <details class="card">
-      <summary>🎨 Hobbies <span class="opt">(optional)</span></summary>
+      <summary><span class="sec-ic" data-icon="palette" data-icon-size="19" aria-hidden="true"></span><span>Hobbies <span class="opt">(optional)</span></span></summary>
       <label class="field"><span>One line is plenty</span>
         <input id="f_hobbies" type="text" placeholder="e.g. Football, community volunteering, chess"></label>
     </details>
@@ -219,9 +236,10 @@
 <footer class="app-footer">
   <p>CV Naija — free, no account, no uploads. Everything is saved only in this browser;
      use <strong>Export JSON</strong> to back up or move your CVs.</p>
-  <p><a href="https://iambangees.github.io/bangees-hub/">More projects by Bangees →</a></p>
+  <p><a href="https://iambangees.github.io/bangees-hub/">More projects by Bangees <span data-icon="arrowRight" data-icon-size="16" aria-hidden="true"></span></a></p>
 </footer>
 
+<script src="icons.js"></script>
 <script src="helpers.js"></script>
 <script src="app.js"></script>
 </body>

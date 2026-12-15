@@ -64,7 +64,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   ok("persists across reload", doc.includes("Chidi Eze"));
 
   /* Templates */
-  for (const t of ["classic", "minimal", "bold", "modern"]) {
+  for (const t of ["classic", "minimal", "bold", "duo", "creative", "modern"]) {
     await page.click(`#templatePicker button[data-template="${t}"]`);
     await sleep(300);
     ok("template " + t, await page.$eval(".cv-page", (el, tt) => el.className.includes("tpl-" + tt), t));
@@ -72,8 +72,46 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.click('#templatePicker button[data-template="classic"]');
   await sleep(300);
   await (await page.$("#cvDoc")).screenshot({ path: path.join(__dirname, "test-screenshot-classic.png") });
+  await page.click('#templatePicker button[data-template="creative"]');
+  await sleep(300);
+  await (await page.$("#cvDoc")).screenshot({ path: path.join(__dirname, "test-screenshot-creative.png") });
+  await page.click('#templatePicker button[data-template="duo"]');
+  await sleep(300);
+  await (await page.$("#cvDoc")).screenshot({ path: path.join(__dirname, "test-screenshot-duo.png") });
   await page.click('#templatePicker button[data-template="modern"]');
   await sleep(300);
+
+  /* Six template buttons + five font buttons */
+  ok("six template options", await page.$$eval("#templatePicker button", els => els.length) === 6);
+  ok("five font options", await page.$$eval("#fontPicker button", els => els.length) === 5);
+  const fontBefore = await page.$eval(".cv-page", el => getComputedStyle(el).fontFamily);
+  await page.click('#fontPicker button[data-font="serif"]');
+  await sleep(300);
+  const fontSerif = await page.$eval(".cv-page", el => getComputedStyle(el).fontFamily);
+  ok("serif font applies (" + fontSerif + ")", /Georgia/.test(fontSerif) && fontSerif !== fontBefore);
+  await page.click('#fontPicker button[data-font="elegant"]');
+  await sleep(300);
+  ok("elegant font applies", /Palatino/.test(await page.$eval(".cv-page",
+    el => getComputedStyle(el).fontFamily)));
+  await page.click('#fontPicker button[data-font="auto"]');
+  await sleep(300);
+  ok("auto font restores template face",
+    await page.$eval(".cv-page", el => getComputedStyle(el).fontFamily) === fontBefore);
+
+  /* Custom SVG icons everywhere, zero emoji in rendered DOM */
+  const iconCount = await page.$$eval("svg.ic", els => els.length);
+  ok("svg icons rendered (" + iconCount + ")", iconCount >= 40);
+  const emojiHits = await page.evaluate(() => {
+    const re = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]/u;
+    const texts = [document.body.innerText, document.title];
+    document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el => {
+      texts.push(el.getAttribute("placeholder") || "", el.getAttribute("aria-label") || "",
+        el.getAttribute("title") || "");
+    });
+    return texts.filter(t => re.test(t)).map(t => t.slice(0, 40));
+  });
+  ok("zero emoji in DOM" + (emojiHits.length ? ": " + emojiHits.join(" | ") : ""),
+    emojiHits.length === 0);
 
   /* Add skill via tag input */
   await page.type("#skillInput", "Public speaking");

@@ -1,4 +1,4 @@
-# CV Naija 📄
+# CV Naija
 
 Free CV/resume builder for Nigerian job seekers. Static site, no account,
 no uploads — everything is saved only in the visitor's browser
@@ -13,11 +13,16 @@ no uploads — everything is saved only in the visitor's browser
   skills (tag input), languages, certifications, **NYSC status**
   (completed / exempted / in progress), references
   ("available on request" or listed), hobbies.
-- Add / remove / reorder entries (↑ ↓), autosave draft, multiple saved CVs
+- Add / remove / reorder entries, autosave draft, multiple saved CVs
   (new, duplicate, rename, delete).
-- 4 templates: **Modern** (colour sidebar), **Classic** (serif single
-  column, labelled **ATS-safe**), **Minimal**, **Bold** header.
-  Accent colour picker.
+- 6 templates: **Modern** (colour sidebar), **Classic** (serif single
+  column, labelled **ATS-safe**), **Minimal**, **Bold** header,
+  **Duo** (two-column professional, light rail), **Creative** (dark ink
+  sidebar, numbered sections). Accent colour picker + document font
+  choices (Auto / Clean Sans / Classic Serif / Humanist / Elegant).
+- Custom SVG icon set (`site/icons.js`, Bangees system: 24px grid, 1.8
+  stroke, rounded, currentColor) — zero emoji in the UI, enforced by a
+  DOM-scan browser test.
 - Live A4 preview (auto-scaled on phones), completeness meter with tips,
   Print / PDF export with page-break-aware print CSS; the PDF filename
   defaults to e.g. `adaeze-okafor-cv.pdf`.
@@ -40,9 +45,10 @@ no uploads — everything is saved only in the visitor's browser
 ```
 site/            static site (GitHub Pages root via gh-pages subtree)
   helpers.js     pure helpers (UMD) — dates, durations, completeness, import validation
+  icons.js       custom SVG icon registry (UMD)
   app.js         editor + preview rendering
-test-unit.js     node test-unit.js     (71 tests)
-test-browser.js  node test-browser.js  (36 tests, puppeteer + screenshots)
+test-unit.js     node test-unit.js
+test-browser.js  node test-browser.js  (puppeteer + screenshots)
 ```
 
 Publish pattern (same as sibling projects): Abubakar creates the empty

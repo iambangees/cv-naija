@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var H = window.CVHelpers;
+  var IC = window.CVIcons;
+  var icon = function (n, sz) { return IC.icon(n, sz || 18); };
   var STORE_KEY = "cv-naija-v1";
   var $ = function (id) { return document.getElementById(id); };
 
@@ -9,7 +11,7 @@
   function sampleCV() {
     return {
       id: H.uid(), label: "SAMPLE — Adaeze Okafor (edit me)",
-      template: "modern", accent: "#7c3aed", sample: true,
+      template: "modern", font: "auto", accent: "#7c3aed", sample: true,
       personal: {
         fullName: "Adaeze Okafor", title: "Customer Support Specialist",
         phone: "0803 555 0142", email: "adaeze.okafor@example.com",
@@ -54,7 +56,7 @@
 
   function blankCV() {
     return {
-      id: H.uid(), label: "My CV", template: "modern", accent: "#7c3aed", sample: false,
+      id: H.uid(), label: "My CV", template: "modern", font: "auto", accent: "#7c3aed", sample: false,
       personal: { fullName: "", title: "", phone: "", email: "", location: "",
         linkedin: "", portfolio: "", photo: "" },
       summary: "", experience: [], education: [], skills: [], languages: [],
@@ -98,9 +100,9 @@
     saveTimer = setTimeout(function () {
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify(state));
-        $("savedNote").textContent = "Saved on this device ✓";
+        $("savedNote").innerHTML = icon("check", 15) + "Saved on this device";
       } catch (e) {
-        $("savedNote").textContent = "⚠ Couldn't save — storage full? Export JSON as backup.";
+        $("savedNote").innerHTML = icon("alert", 15) + "Couldn't save — storage full? Export JSON as backup.";
       }
     }, 250);
   }
@@ -114,11 +116,11 @@
   function entryTools(list, idx, total) {
     return '<div class="entry-tools">' +
       '<button type="button" data-move="-1" data-list="' + list + '" data-idx="' + idx + '"' +
-        (idx === 0 ? " disabled" : "") + ' aria-label="Move up">↑</button>' +
+        (idx === 0 ? " disabled" : "") + ' aria-label="Move up" title="Move up">' + icon("chevronUp", 19) + "</button>" +
       '<button type="button" data-move="1" data-list="' + list + '" data-idx="' + idx + '"' +
-        (idx === total - 1 ? " disabled" : "") + ' aria-label="Move down">↓</button>' +
+        (idx === total - 1 ? " disabled" : "") + ' aria-label="Move down" title="Move down">' + icon("chevronDown", 19) + "</button>" +
       '<button type="button" class="del" data-del="' + list + '" data-idx="' + idx +
-        '" aria-label="Delete entry">🗑</button></div>';
+        '" aria-label="Delete entry" title="Delete entry">' + icon("trash", 18) + "</button></div>";
   }
   function bindAttrs(list, idx, key) {
     return 'data-list="' + list + '" data-idx="' + idx + '" data-key="' + key + '"';
@@ -144,7 +146,7 @@
         '<textarea rows="4" ' + bindAttrs("experience", i, "bullets") +
           ' placeholder="Served 50+ customers daily&#10;Increased sales by 20% in 6 months">' +
           H.esc(e.bullets) + "</textarea></label></div>";
-    }).join("") || '<p class="hint">No jobs yet — add your most recent first. NYSC PPA and internships count.</p>';
+    }).join("") || '<p class="hint hint-ic">' + icon("info", 16) + "<span>" + 'No jobs yet — add your most recent first. NYSC PPA and internships count.</span></p>';
   }
 
   function renderEducation() {
@@ -164,7 +166,7 @@
         "</div>" +
         '<label class="check-row"><input type="checkbox" ' + bindAttrs("education", i, "current") +
           (e.current ? " checked" : "") + "> Still studying here</label></div>";
-    }).join("") || '<p class="hint">No education yet — add your highest qualification first.</p>';
+    }).join("") || '<p class="hint hint-ic">' + icon("info", 16) + "<span>" + 'No education yet — add your highest qualification first.</span></p>';
   }
 
   function renderLanguages() {
@@ -179,7 +181,7 @@
           levels.map(function (l) {
             return '<option' + (e.level === l ? " selected" : "") + ">" + l + "</option>";
           }).join("") + "</select></label></div></div>";
-    }).join("") || '<p class="hint">English, Pidgin, Hausa, Yoruba, Igbo… add what you speak.</p>';
+    }).join("") || '<p class="hint hint-ic">' + icon("info", 16) + "<span>" + 'English, Pidgin, Hausa, Yoruba, Igbo… add what you speak.</span></p>';
   }
 
   function renderCertifications() {
@@ -192,7 +194,7 @@
         field("Issued by", 'type="text" ' + bindAttrs("certifications", i, "issuer") + ' placeholder="e.g. Coursera"', e.issuer) +
         field("Year", 'type="text" inputmode="numeric" ' + bindAttrs("certifications", i, "year") + ' placeholder="2024"', e.year) +
         "</div></div>";
-    }).join("") || '<p class="hint">Online courses, professional certs, training — add them here.</p>';
+    }).join("") || '<p class="hint hint-ic">' + icon("info", 16) + "<span>" + 'Online courses, professional certs, training — add them here.</span></p>';
   }
 
   function renderReferences() {
@@ -214,8 +216,8 @@
   function renderSkills() {
     $("skillChips").innerHTML = cv().skills.map(function (s, i) {
       return '<span class="chip">' + H.esc(s) +
-        '<button type="button" data-skill-del="' + i + '" aria-label="Remove ' + H.esc(s) + '">×</button></span>';
-    }).join("") || '<span class="hint">No skills yet.</span>';
+        '<button type="button" data-skill-del="' + i + '" aria-label="Remove ' + H.esc(s) + '" title="Remove">' + icon("x", 15) + "</button></span>";
+    }).join("") || '<span class="hint hint-ic">' + icon("info", 16) + "<span>No skills yet — add your first above.</span></span>";
   }
 
   function renderEditor() {
@@ -232,6 +234,10 @@
     });
     document.querySelectorAll("#templatePicker button").forEach(function (b) {
       b.setAttribute("aria-checked", b.dataset.template === c.template ? "true" : "false");
+    });
+    document.querySelectorAll("#fontPicker button").forEach(function (b) {
+      b.setAttribute("aria-checked",
+        b.dataset.font === (c.font || "auto") ? "true" : "false");
     });
     ["fullName", "title", "phone", "email", "location", "linkedin", "portfolio"].forEach(function (k) {
       $("f_" + k).value = p[k] || "";
@@ -253,7 +259,17 @@
   function renderMeter() {
     var m = H.completeness(cv());
     $("meterText").textContent = "CV completeness: " + m.percent + "%" +
-      (m.percent >= 100 ? " — ready to send! 🎉" : "");
+      (m.percent >= 100 ? " — ready to send!" : "");
+    var spark = $("meterSparkles");
+    if (m.percent >= 100) {
+      if (spark.hidden) {
+        spark.innerHTML = [18, 13, 22, 13, 18].map(function (sz, i) {
+          return '<span class="sparkle" style="--d:' + (i * 0.16) + 's">' +
+            icon(i % 2 ? "sparkles" : "spark", sz) + "</span>";
+        }).join("");
+      }
+      spark.hidden = false;
+    } else { spark.hidden = true; spark.innerHTML = ""; }
     $("meterBar").style.width = m.percent + "%";
     document.querySelector(".meter-wrap").classList.toggle("complete", m.percent >= 100);
     $("meterTips").innerHTML = m.tips.slice(0, 3).map(function (t) {
@@ -402,6 +418,32 @@
         section("Skills", skillsHTML(c)) +
         section("Languages", languagesHTML(c)) +
         extraSections + "</div></div>";
+    } else if (c.template === "duo") {
+      var contactD = contactItems(c, "</div><div>");
+      html = '<div class="cv-page tpl-duo"><div class="cv-head">' + photoHTML(c) +
+        "<div>" + nameTitle(c) + "</div></div>" +
+        '<div class="cv-cols"><aside class="cv-rail">' +
+        section("Contact", contactD
+          ? '<div class="cv-contact"><div>' + contactD + "</div></div>" : "") +
+        section("Skills", skillsHTML(c)) +
+        section("Languages", languagesHTML(c)) +
+        section("Certifications", certsHTML(c)) +
+        '</aside><div class="cv-main">' + mainSections +
+        section("NYSC", nyscHTML(c)) +
+        section("Hobbies", hobbiesHTML(c)) +
+        section("References", referencesHTML(c)) +
+        "</div></div></div>";
+    } else if (c.template === "creative") {
+      var contactC = contactItems(c, "</div><div>");
+      html = '<div class="cv-page tpl-creative"><aside class="cv-side">' + photoHTML(c) +
+        nameTitle(c) +
+        section("Contact", contactC
+          ? '<div class="cv-contact"><div>' + contactC + "</div></div>" : "") +
+        section("Skills", skillsHTML(c)) +
+        section("Languages", languagesHTML(c)) +
+        section("Hobbies", hobbiesHTML(c)) +
+        '</aside><div class="cv-main">' + mainSections + extraSections +
+        "</div></div>";
     } else { /* minimal */
       html = '<div class="cv-page tpl-minimal">' + photoHTML(c) + nameTitle(c) +
         '<div class="cv-contact">' + contactItems(c, " &nbsp;·&nbsp; ") + "</div>" +
@@ -412,6 +454,9 @@
     }
     var doc = $("cvDoc");
     doc.style.setProperty("--accent", c.accent || "#7c3aed");
+    var stack = H.fontStack(c.font || "auto");
+    if (stack) doc.style.setProperty("--doc-font", stack);
+    else doc.style.removeProperty("--doc-font");
     doc.innerHTML = html;
     fitPreview();
   }
@@ -598,6 +643,15 @@
     });
     touch();
   });
+  $("fontPicker").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-font]");
+    if (!b) return;
+    cv().font = b.dataset.font;
+    document.querySelectorAll("#fontPicker button").forEach(function (x) {
+      x.setAttribute("aria-checked", x === b ? "true" : "false");
+    });
+    touch();
+  });
   $("accentPicker").addEventListener("input", function (e) {
     cv().accent = e.target.value;
     document.querySelectorAll(".swatch").forEach(function (s) {
@@ -666,6 +720,7 @@
   document.body.dataset.tab = "edit";
 
   /* Init */
+  IC.hydrate(document);
   renderEditor();
   save();
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
