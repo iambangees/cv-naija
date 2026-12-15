@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Naija — free CV builder for Nigerian job seekers</title>
+<meta name="description" content="Build a clean, professional CV free — 4 templates, ATS-safe option, NYSC field, PDF export. Your data stays on your device.">
+<meta name="theme-color" content="#0b3d2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">📄</span>
+    <div>
+      <h1>CV Naija</h1>
+      <p>Free CV builder for Nigerian job seekers</p>
+    </div>
+  </div>
+  <span class="privacy-pill">🔒 Data stays on your device</span>
+</header>
+
+<div class="toolbar" role="region" aria-label="CV actions">
+  <label class="tb-field grow">
+    <span>My CVs</span>
+    <select id="cvSelect" aria-label="Choose CV"></select>
+  </label>
+  <button id="btnNew" type="button" class="btn">＋ New</button>
+  <button id="btnDuplicate" type="button" class="btn">⧉ Duplicate</button>
+  <button id="btnDelete" type="button" class="btn btn-danger">🗑 Delete</button>
+  <label class="tb-field grow">
+    <span>CV name</span>
+    <input id="cvLabel" type="text" placeholder="e.g. Bank application">
+  </label>
+</div>
+
+<div class="toolbar" role="region" aria-label="Design and export">
+  <div class="tb-field grow">
+    <span>Template</span>
+    <div class="template-picker" id="templatePicker" role="radiogroup" aria-label="Template">
+      <button type="button" data-template="modern" role="radio">Modern</button>
+      <button type="button" data-template="classic" role="radio">Classic <em>ATS-safe</em></button>
+      <button type="button" data-template="minimal" role="radio">Minimal</button>
+      <button type="button" data-template="bold" role="radio">Bold</button>
+    </div>
+  </div>
+  <label class="tb-field">
+    <span>Accent colour</span>
+    <input id="accentPicker" type="color" value="#0b6e4f" aria-label="Accent colour">
+  </label>
+  <button id="btnPrint" type="button" class="btn btn-primary">⬇ Print / PDF</button>
+  <button id="btnExport" type="button" class="btn">Export JSON</button>
+  <label class="btn file-btn">Import JSON
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </label>
+</div>
+
+<p class="ats-note">💡 Applying through a company portal? Use <strong>Classic (ATS-safe)</strong> — single column, no sidebar or photo, so applicant-tracking software reads it cleanly.</p>
+
+<div class="meter-wrap" role="region" aria-label="CV completeness">
+  <div class="meter-head">
+    <strong id="meterText">CV completeness: 0%</strong>
+    <span id="savedNote" class="saved-note" aria-live="polite"></span>
+  </div>
+  <div class="meter" aria-hidden="true"><div id="meterBar"></div></div>
+  <ul id="meterTips" class="meter-tips"></ul>
+</div>
+
+<div id="sampleBanner" class="sample-banner" hidden>
+  ⭐ This is a <strong>sample CV</strong> (fictional person) so you can see how it works.
+  Edit every field with your own details, or tap <strong>＋ New</strong> for a blank CV.
+</div>
+
+<nav class="mobile-tabs" aria-label="Editor or preview">
+  <button type="button" id="tabEdit" class="active">✏️ Edit</button>
+  <button type="button" id="tabPreview">👁 Preview</button>
+</nav>
+
+<main class="layout">
+  <section class="editor" id="editorPane" aria-label="CV editor">
+    <details open class="card">
+      <summary>👤 Personal details</summary>
+      <div class="grid2">
+        <label class="field span2"><span>Full name *</span>
+          <input id="f_fullName" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor"></label>
+        <label class="field span2"><span>Job title / role *</span>
+          <input id="f_title" type="text" placeholder="e.g. Customer Support Specialist"></label>
+        <label class="field"><span>Phone (WhatsApp) *</span>
+          <input id="f_phone" type="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+        <label class="field"><span>Email *</span>
+          <input id="f_email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field"><span>Location</span>
+          <input id="f_location" type="text" placeholder="Ikeja, Lagos"></label>
+        <label class="field"><span>LinkedIn</span>
+          <input id="f_linkedin" type="text" placeholder="linkedin.com/in/you"></label>
+        <label class="field span2"><span>Portfolio / website</span>
+          <input id="f_portfolio" type="text" placeholder="your-site.example.com"></label>
+        <div class="field span2">
+          <span>Photo (optional — skip it for ATS portals)</span>
+          <div class="photo-row">
+            <img id="photoPreview" alt="" hidden>
+            <label class="btn file-btn">Upload photo
+              <input id="photoFile" type="file" accept="image/*" hidden>
+            </label>
+            <button id="btnRemovePhoto" type="button" class="btn" hidden>Remove</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details open class="card">
+      <summary>📝 Professional summary</summary>
+      <label class="field"><span>2–3 sentences: role, experience, strongest result</span>
+        <textarea id="f_summary" rows="4" placeholder="Customer support specialist with 4 years…"></textarea></label>
+      <p id="summaryHint" class="hint" aria-live="polite"></p>
+    </details>
+
+    <details open class="card">
+      <summary>💼 Work experience</summary>
+      <div id="experienceList"></div>
+      <button type="button" class="btn btn-add" data-add="experience">＋ Add job</button>
+    </details>
+
+    <details open class="card">
+      <summary>🎓 Education</summary>
+      <div id="educationList"></div>
+      <button type="button" class="btn btn-add" data-add="education">＋ Add education</button>
+    </details>
+
+    <details open class="card">
+      <summary>🛠 Skills</summary>
+      <div class="skill-row">
+        <input id="skillInput" type="text" placeholder="Type a skill, press Enter" aria-label="Add a skill">
+        <button type="button" id="btnAddSkill" class="btn">Add</button>
+      </div>
+      <div id="skillChips" class="chips"></div>
+      <p class="hint">Match skills to the job advert's wording — that's what ATS software scans for.</p>
+    </details>
+
+    <details class="card">
+      <summary>🌍 Languages</summary>
+      <div id="languageList"></div>
+      <button type="button" class="btn btn-add" data-add="languages">＋ Add language</button>
+    </details>
+
+    <details class="card">
+      <summary>🏅 Certifications</summary>
+      <div id="certificationList"></div>
+      <button type="button" class="btn btn-add" data-add="certifications">＋ Add certification</button>
+    </details>
+
+    <details class="card">
+      <summary>🇳🇬 NYSC status <span class="opt">(optional)</span></summary>
+      <div class="grid2">
+        <label class="field"><span>Status</span>
+          <select id="f_nyscStatus">
+            <option value="">— Not shown —</option>
+            <option value="completed">Completed</option>
+            <option value="exempted">Exempted</option>
+            <option value="in-progress">In progress</option>
+          </select></label>
+        <label class="field"><span>Details (optional)</span>
+          <input id="f_nyscDetails" type="text" placeholder="e.g. 2023 Batch B, Abuja"></label>
+      </div>
+      <p class="hint">Don't put your discharge certificate number on a CV — employers ask for it later if needed.</p>
+    </details>
+
+    <details class="card">
+      <summary>👥 References</summary>
+      <label class="radio-row"><input type="radio" name="refMode" value="on-request" checked>
+        “References available on request”</label>
+      <label class="radio-row"><input type="radio" name="refMode" value="list">
+        List references</label>
+      <div id="referenceList"></div>
+      <button type="button" class="btn btn-add" data-add="references">＋ Add reference</button>
+    </details>
+
+    <details class="card">
+      <summary>🎨 Hobbies <span class="opt">(optional)</span></summary>
+      <label class="field"><span>One line is plenty</span>
+        <input id="f_hobbies" type="text" placeholder="e.g. Football, community volunteering, chess"></label>
+    </details>
+  </section>
+
+  <section class="preview-pane" id="previewPane" aria-label="CV preview">
+    <div class="preview-scroll">
+      <div id="sampleTag" class="sample-tag" hidden>SAMPLE</div>
+      <div id="cvDoc"></div>
+    </div>
+    <p class="hint preview-hint">Preview is A4. Use <strong>Print / PDF</strong> and choose “Save as PDF”. Keep it to 1–2 pages.</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>CV Naija — free, no account, no uploads. Everything is saved only in this browser;
+     use <strong>Export JSON</strong> to back up or move your CVs.</p>
+  <p><a href="https://iambangees.github.io/bangees-hub/">More projects by Bangees →</a></p>
+</footer>
+
+<script src="helpers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
