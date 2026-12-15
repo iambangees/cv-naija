@@ -184,7 +184,20 @@
       .map(function (e) { return cleanEntry(e, fields); });
   }
 
-  var TEMPLATES = ["modern", "classic", "minimal", "bold"];
+  var TEMPLATES = ["modern", "classic", "minimal", "bold", "duo", "creative"];
+
+  /* Document font stacks. "auto" = each template's own default face. */
+  var FONTS = {
+    auto: null,
+    sans: '"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif',
+    serif: 'Georgia, "Times New Roman", Times, serif',
+    humanist: '"Trebuchet MS", "Segoe UI", Verdana, system-ui, sans-serif',
+    elegant: '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif'
+  };
+  var FONT_NAMES = Object.keys(FONTS);
+  function fontStack(name) {
+    return Object.prototype.hasOwnProperty.call(FONTS, name) ? FONTS[name] : null;
+  }
 
   /* Accepts an exported CV object (or {cv: ...} wrapper). Returns a clean
      CV or null if it doesn't look like one. Photo kept only if a data URL. */
@@ -199,6 +212,7 @@
       id: uid(),
       label: trim(obj.label) || (trim(p.fullName) + " CV"),
       template: TEMPLATES.indexOf(obj.template) >= 0 ? obj.template : "modern",
+      font: FONT_NAMES.indexOf(obj.font) >= 0 ? obj.font : "auto",
       accent: /^#[0-9a-fA-F]{6}$/.test(str(obj.accent)) ? obj.accent : "#0b6e4f",
       sample: false,
       personal: {
@@ -226,7 +240,8 @@
   }
 
   return {
-    MONTHS: MONTHS, TEMPLATES: TEMPLATES,
+    MONTHS: MONTHS, TEMPLATES: TEMPLATES, FONTS: FONTS, FONT_NAMES: FONT_NAMES,
+    fontStack: fontStack,
     esc: esc, trim: trim, parseMonth: parseMonth, fmtMonth: fmtMonth,
     fmtDateRange: fmtDateRange, durationMonths: durationMonths,
     durationLabel: durationLabel, parseBullets: parseBullets,
